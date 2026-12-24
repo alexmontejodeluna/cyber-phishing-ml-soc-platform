@@ -1,0 +1,1274 @@
+{
+  "seed": 2026,
+  "dataset_name": "UCI ML Repository #327 (Mohammad et al., 2012/2015, CC BY 4.0)",
+  "dataset_sha256": "685e9fbdbe08c8b23fdb82e06cf5e154a8516e93f7b07f8a67328f17f86d0d72",
+  "synthetic_rows": 0,
+  "n_total": 11055,
+  "n_phishing_total": 4898,
+  "n_legit_total": 6157,
+  "n_train": 6633,
+  "n_cal": 2211,
+  "n_test": 2211,
+  "sql_assertions": [
+    {
+      "assertion": "row_count_11055",
+      "passed": true,
+      "observed": 11055
+    },
+    {
+      "assertion": "pk_unique",
+      "passed": true,
+      "observed": 11055
+    },
+    {
+      "assertion": "no_nulls",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "assertion": "trinary_domain_check",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "assertion": "binary_target_domain",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "assertion": "zero_tier3_in_tier1_view",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "assertion": "zero_tier3_in_tier2_view",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "assertion": "phishing_prevalence_sanity",
+      "passed": true,
+      "observed": 0.4431
+    }
+  ],
+  "models": [
+    {
+      "model": "naive_ssl_rule",
+      "label_es": "Regla SSL ingenua",
+      "tier": "tier3_ssl",
+      "latency_ms": 180.0,
+      "roc_auc": 0.8711,
+      "roc_ci_low": 0.8558,
+      "roc_ci_high": 0.8859,
+      "pr_auc": 0.8257,
+      "pr_ci_low": 0.7955,
+      "pr_ci_high": 0.8544,
+      "brier": 0.1209,
+      "ece": 0.0561
+    },
+    {
+      "model": "tier1_url_irls",
+      "label_es": "Tier-1 URL IRLS + Platt",
+      "tier": "tier1_url",
+      "latency_ms": 0.2,
+      "roc_auc": 0.7846,
+      "roc_ci_low": 0.7664,
+      "roc_ci_high": 0.8055,
+      "pr_auc": 0.6812,
+      "pr_ci_low": 0.6506,
+      "pr_ci_high": 0.7153,
+      "brier": 0.1855,
+      "ece": 0.0453
+    },
+    {
+      "model": "tier2_html_irls",
+      "label_es": "Tier-2 URL+HTML IRLS + Platt",
+      "tier": "tier2_html",
+      "latency_ms": 45.0,
+      "roc_auc": 0.9521,
+      "roc_ci_low": 0.9437,
+      "roc_ci_high": 0.9595,
+      "pr_auc": 0.95,
+      "pr_ci_low": 0.9417,
+      "pr_ci_high": 0.9577,
+      "brier": 0.0853,
+      "ece": 0.0283
+    },
+    {
+      "model": "tier3_irls_platt",
+      "label_es": "Tier-3 Full IRLS + Platt",
+      "tier": "tier3_full",
+      "latency_ms": 180.0,
+      "roc_auc": 0.9779,
+      "roc_ci_low": 0.9728,
+      "roc_ci_high": 0.9821,
+      "pr_auc": 0.9752,
+      "pr_ci_low": 0.9691,
+      "pr_ci_high": 0.9803,
+      "brier": 0.0564,
+      "ece": 0.0139
+    },
+    {
+      "model": "tier3_gbt_platt",
+      "label_es": "Tier-3 Full GBT d=2 + Platt",
+      "tier": "tier3_full",
+      "latency_ms": 180.0,
+      "roc_auc": 0.9824,
+      "roc_ci_low": 0.978,
+      "roc_ci_high": 0.9863,
+      "pr_auc": 0.9802,
+      "pr_ci_low": 0.9756,
+      "pr_ci_high": 0.9844,
+      "brier": 0.0521,
+      "ece": 0.0184
+    }
+  ],
+  "gbt_raw_brier": 0.053,
+  "gbt_raw_ece": 0.0344,
+  "gbt_pava_brier": 0.052,
+  "gbt_pava_ece": 0.0159,
+  "reliability_curves": {
+    "gbt_raw": [
+      {
+        "mean_pred": 0.048,
+        "emp_rate": 0.0198,
+        "n": 1012
+      },
+      {
+        "mean_pred": 0.1842,
+        "emp_rate": 0.1475,
+        "n": 122
+      },
+      {
+        "mean_pred": 0.279,
+        "emp_rate": 0.4239,
+        "n": 92
+      },
+      {
+        "mean_pred": 0.4395,
+        "emp_rate": 0.46,
+        "n": 50
+      },
+      {
+        "mean_pred": 0.564,
+        "emp_rate": 0.6324,
+        "n": 68
+      },
+      {
+        "mean_pred": 0.6914,
+        "emp_rate": 0.8,
+        "n": 55
+      },
+      {
+        "mean_pred": 0.8041,
+        "emp_rate": 0.8629,
+        "n": 124
+      },
+      {
+        "mean_pred": 0.9758,
+        "emp_rate": 0.9956,
+        "n": 688
+      }
+    ],
+    "gbt_platt": [
+      {
+        "mean_pred": 0.0333,
+        "emp_rate": 0.023,
+        "n": 1043
+      },
+      {
+        "mean_pred": 0.185,
+        "emp_rate": 0.1538,
+        "n": 91
+      },
+      {
+        "mean_pred": 0.2789,
+        "emp_rate": 0.4432,
+        "n": 88
+      },
+      {
+        "mean_pred": 0.4548,
+        "emp_rate": 0.4138,
+        "n": 29
+      },
+      {
+        "mean_pred": 0.5521,
+        "emp_rate": 0.5778,
+        "n": 45
+      },
+      {
+        "mean_pred": 0.6888,
+        "emp_rate": 0.623,
+        "n": 61
+      },
+      {
+        "mean_pred": 0.837,
+        "emp_rate": 0.7957,
+        "n": 93
+      },
+      {
+        "mean_pred": 0.9844,
+        "emp_rate": 0.9882,
+        "n": 761
+      }
+    ],
+    "gbt_pava": [
+      {
+        "mean_pred": 0.0202,
+        "emp_rate": 0.0198,
+        "n": 962
+      },
+      {
+        "mean_pred": 0.155,
+        "emp_rate": 0.0631,
+        "n": 111
+      },
+      {
+        "mean_pred": 0.3186,
+        "emp_rate": 0.3274,
+        "n": 168
+      },
+      {
+        "mean_pred": 0.422,
+        "emp_rate": 0.6047,
+        "n": 43
+      },
+      {
+        "mean_pred": 0.5798,
+        "emp_rate": 0.6154,
+        "n": 26
+      },
+      {
+        "mean_pred": 0.7024,
+        "emp_rate": 0.8,
+        "n": 15
+      },
+      {
+        "mean_pred": 0.8284,
+        "emp_rate": 0.7405,
+        "n": 131
+      },
+      {
+        "mean_pred": 0.9877,
+        "emp_rate": 0.9894,
+        "n": 755
+      }
+    ]
+  },
+  "conformal": {
+    "marginal": {
+      "method": "marginal_conformal",
+      "alpha": 0.05,
+      "target_coverage": 0.95,
+      "q0": 0.7208,
+      "q1": 0.7208,
+      "overall_coverage": 0.9548,
+      "phishing_coverage_y1": 0.9295,
+      "legit_coverage_y0": 0.9748,
+      "hitl_abstention_rate": 0.0674,
+      "single_phishing_count": 867,
+      "single_legit_count": 1195,
+      "uncertain_hitl_count": 149,
+      "empty_count": 0,
+      "single_phishing_precision": 0.9642,
+      "single_legit_precision": 0.9423
+    },
+    "mondrian": {
+      "method": "mondrian_conformal",
+      "alpha": 0.05,
+      "target_coverage": 0.95,
+      "q0": 0.5365,
+      "q1": 0.8037,
+      "overall_coverage": 0.9588,
+      "phishing_coverage_y1": 0.9663,
+      "legit_coverage_y0": 0.9529,
+      "hitl_abstention_rate": 0.0819,
+      "single_phishing_count": 937,
+      "single_legit_count": 1093,
+      "uncertain_hitl_count": 181,
+      "empty_count": 0,
+      "single_phishing_precision": 0.9381,
+      "single_legit_precision": 0.9698
+    }
+  },
+  "soc_cost": {
+    "cost_optimal_threshold": 0.02,
+    "routing": {
+      "resolved_tier1_pct": 12.9,
+      "resolved_tier2_pct": 33.1,
+      "escalated_tier3_pct": 54.0,
+      "t_band_low": 0.04,
+      "t_band_high": 0.96,
+      "cost_optimal_threshold": 0.02,
+      "assumptions": {
+        "fn_breach_eur": 4500.0,
+        "fp_block_eur": 25.0,
+        "hitl_review_eur": 12.0,
+        "latency_tier1_ms": 0.2,
+        "latency_tier2_ms": 45.0,
+        "latency_tier3_ms": 180.0,
+        "hitl_note": "Illustrative assumption: analyst resolves UNCERTAIN_HITL accurately (0% FP on escalated legit, catches escalated phishing)."
+      }
+    },
+    "policies": [
+      {
+        "policy": "naive_ssl_rule",
+        "label_es": "Regla SSL ingenua",
+        "tp": 821,
+        "fn_missed_breaches": 158,
+        "fp_false_blocks": 100,
+        "tn": 1132,
+        "hitl_reviews": 0,
+        "recall": 0.8386,
+        "fpr": 0.0812,
+        "precision": 0.8914,
+        "total_cost_eur": 713500.0,
+        "cost_per_1k_eur": 322704.66,
+        "mean_latency_ms": 180.0
+      },
+      {
+        "policy": "tier3_fixed_050",
+        "label_es": "Tier-3 GBT (t = 0,50)",
+        "tp": 890,
+        "fn_missed_breaches": 89,
+        "fp_false_blocks": 70,
+        "tn": 1162,
+        "hitl_reviews": 0,
+        "recall": 0.9091,
+        "fpr": 0.0568,
+        "precision": 0.9271,
+        "total_cost_eur": 402250.0,
+        "cost_per_1k_eur": 181931.25,
+        "mean_latency_ms": 180.0
+      },
+      {
+        "policy": "tier3_cost_opt",
+        "label_es": "Tier-3 Cost-Opt (t=0.020)",
+        "tp": 979,
+        "fn_missed_breaches": 0,
+        "fp_false_blocks": 759,
+        "tn": 473,
+        "hitl_reviews": 0,
+        "recall": 1.0,
+        "fpr": 0.6161,
+        "precision": 0.5633,
+        "total_cost_eur": 18975.0,
+        "cost_per_1k_eur": 8582.09,
+        "mean_latency_ms": 180.0
+      },
+      {
+        "policy": "tiered_cascade_cost",
+        "label_es": "Cascada T1→T2→T3 (coste)",
+        "tp": 977,
+        "fn_missed_breaches": 2,
+        "fp_false_blocks": 664,
+        "tn": 568,
+        "hitl_reviews": 0,
+        "recall": 0.998,
+        "fpr": 0.539,
+        "precision": 0.5954,
+        "total_cost_eur": 25600.0,
+        "cost_per_1k_eur": 11578.47,
+        "mean_latency_ms": 136.6
+      },
+      {
+        "policy": "tier3_mondrian_hitl",
+        "label_es": "Tier-3 Mondrian HITL (95 %)",
+        "tp": 946,
+        "fn_missed_breaches": 33,
+        "fp_false_blocks": 58,
+        "tn": 1174,
+        "hitl_reviews": 181,
+        "recall": 0.9663,
+        "fpr": 0.0471,
+        "precision": 0.9422,
+        "total_cost_eur": 152122.0,
+        "cost_per_1k_eur": 68802.35,
+        "mean_latency_ms": 180.0
+      }
+    ]
+  },
+  "evasion_benchmarks": [
+    {
+      "scenario": "clean",
+      "label_es": "Holdout real limpio",
+      "model": "Regla SSL ingenua",
+      "threshold": 0.5,
+      "roc_auc": 0.8711,
+      "pr_auc": 0.8257,
+      "recall": 0.8386,
+      "fpr": 0.0812,
+      "missed_breaches": 158,
+      "breach_cost_eur": 711000.0
+    },
+    {
+      "scenario": "clean",
+      "label_es": "Holdout real limpio",
+      "model": "Tier-3 IRLS + Platt",
+      "threshold": 0.02,
+      "roc_auc": 0.9779,
+      "pr_auc": 0.9752,
+      "recall": 0.998,
+      "fpr": 0.5081,
+      "missed_breaches": 2,
+      "breach_cost_eur": 9000.0
+    },
+    {
+      "scenario": "clean",
+      "label_es": "Holdout real limpio",
+      "model": "Tier-3 GBT + Platt",
+      "threshold": 0.02,
+      "roc_auc": 0.9824,
+      "pr_auc": 0.9802,
+      "recall": 1.0,
+      "fpr": 0.6161,
+      "missed_breaches": 0,
+      "breach_cost_eur": 0.0
+    },
+    {
+      "scenario": "https_evasion",
+      "label_es": "Evasión HTTPS válido (y=1)",
+      "model": "Regla SSL ingenua",
+      "threshold": 0.5,
+      "roc_auc": 0.4594,
+      "pr_auc": 0.4001,
+      "recall": 0.0,
+      "fpr": 0.0812,
+      "missed_breaches": 979,
+      "breach_cost_eur": 4405500.0
+    },
+    {
+      "scenario": "https_evasion",
+      "label_es": "Evasión HTTPS válido (y=1)",
+      "model": "Tier-3 IRLS + Platt",
+      "threshold": 0.02,
+      "roc_auc": 0.9571,
+      "pr_auc": 0.9452,
+      "recall": 0.9969,
+      "fpr": 0.5081,
+      "missed_breaches": 3,
+      "breach_cost_eur": 13500.0
+    },
+    {
+      "scenario": "https_evasion",
+      "label_es": "Evasión HTTPS válido (y=1)",
+      "model": "Tier-3 GBT + Platt",
+      "threshold": 0.02,
+      "roc_auc": 0.946,
+      "pr_auc": 0.9393,
+      "recall": 0.999,
+      "fpr": 0.6161,
+      "missed_breaches": 1,
+      "breach_cost_eur": 4500.0
+    },
+    {
+      "scenario": "zeroday_blind",
+      "label_es": "Punto ciego Zero-Day (sin rep.)",
+      "model": "Regla SSL ingenua",
+      "threshold": 0.5,
+      "roc_auc": 0.8711,
+      "pr_auc": 0.8257,
+      "recall": 0.8386,
+      "fpr": 0.0812,
+      "missed_breaches": 158,
+      "breach_cost_eur": 711000.0
+    },
+    {
+      "scenario": "zeroday_blind",
+      "label_es": "Punto ciego Zero-Day (sin rep.)",
+      "model": "Tier-3 IRLS + Platt",
+      "threshold": 0.02,
+      "roc_auc": 0.9715,
+      "pr_auc": 0.968,
+      "recall": 1.0,
+      "fpr": 0.7971,
+      "missed_breaches": 0,
+      "breach_cost_eur": 0.0
+    },
+    {
+      "scenario": "zeroday_blind",
+      "label_es": "Punto ciego Zero-Day (sin rep.)",
+      "model": "Tier-3 GBT + Platt",
+      "threshold": 0.02,
+      "roc_auc": 0.9736,
+      "pr_auc": 0.9728,
+      "recall": 1.0,
+      "fpr": 0.8596,
+      "missed_breaches": 0,
+      "breach_cost_eur": 0.0
+    }
+  ],
+  "ssl_regime_shift": {
+    "scenario": "cross_regime_ssl_shift",
+    "label_es": "Cambio de régimen SSL (Sin HTTPS válido → Con HTTPS válido)",
+    "n_train": 4724,
+    "train_phishing_rate": 0.8884,
+    "n_recal_window": 500,
+    "n_eval_holdout": 5831,
+    "target_phishing_rate": 0.1106,
+    "frozen_roc_auc": 0.8929,
+    "frozen_pr_auc": 0.6597,
+    "frozen_brier": 0.3143,
+    "frozen_ece": 0.4617,
+    "platt_roc_auc": 0.8929,
+    "platt_pr_auc": 0.6597,
+    "platt_brier": 0.0612,
+    "platt_ece": 0.0165,
+    "ece_reduction_pct": 96.4
+  },
+  "cv_5fold": [
+    {
+      "model": "naive_ssl_rule",
+      "label_es": "Regla SSL ingenua",
+      "n_splits": 5,
+      "roc_mean": 0.8771,
+      "roc_std": 0.0077,
+      "pr_mean": 0.8299,
+      "pr_std": 0.0128,
+      "brier_mean": 0.1178,
+      "brier_std": 0.0051,
+      "ece_mean": 0.0645,
+      "ece_std": 0.0039,
+      "fold_rocs": [
+        0.8838,
+        0.8694,
+        0.8741,
+        0.8867,
+        0.8716
+      ]
+    },
+    {
+      "model": "tier1_url_irls",
+      "label_es": "Tier-1 URL IRLS+Platt",
+      "n_splits": 5,
+      "roc_mean": 0.7772,
+      "roc_std": 0.009,
+      "pr_mean": 0.6676,
+      "pr_std": 0.0148,
+      "brier_mean": 0.1878,
+      "brier_std": 0.0034,
+      "ece_mean": 0.0477,
+      "ece_std": 0.0092,
+      "fold_rocs": [
+        0.7911,
+        0.7726,
+        0.7781,
+        0.7668,
+        0.7772
+      ]
+    },
+    {
+      "model": "tier2_html_irls",
+      "label_es": "Tier-2 URL+HTML IRLS",
+      "n_splits": 5,
+      "roc_mean": 0.9528,
+      "roc_std": 0.0049,
+      "pr_mean": 0.9517,
+      "pr_std": 0.004,
+      "brier_mean": 0.0846,
+      "brier_std": 0.0047,
+      "ece_mean": 0.0374,
+      "ece_std": 0.0064,
+      "fold_rocs": [
+        0.9597,
+        0.9556,
+        0.9495,
+        0.9474,
+        0.9518
+      ]
+    },
+    {
+      "model": "tier3_full_irls",
+      "label_es": "Tier-3 Full IRLS+Platt",
+      "n_splits": 5,
+      "roc_mean": 0.9785,
+      "roc_std": 0.0028,
+      "pr_mean": 0.9763,
+      "pr_std": 0.0033,
+      "brier_mean": 0.0548,
+      "brier_std": 0.0044,
+      "ece_mean": 0.0154,
+      "ece_std": 0.0024,
+      "fold_rocs": [
+        0.9827,
+        0.9793,
+        0.9759,
+        0.976,
+        0.9787
+      ]
+    },
+    {
+      "model": "tier3_full_gbt_d2",
+      "label_es": "Tier-3 Full GBT d=2",
+      "n_splits": 5,
+      "roc_mean": 0.9822,
+      "roc_std": 0.0028,
+      "pr_mean": 0.98,
+      "pr_std": 0.0028,
+      "brier_mean": 0.0523,
+      "brier_std": 0.0038,
+      "ece_mean": 0.0236,
+      "ece_std": 0.0058,
+      "fold_rocs": [
+        0.9858,
+        0.9791,
+        0.9803,
+        0.9842,
+        0.9814
+      ]
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "URL_of_Anchor",
+      "label_es": "Anclas externas sospech.",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.121,
+      "pr_drop_std": 0.0078,
+      "roc_drop_mean": 0.0982,
+      "roc_drop_std": 0.0042
+    },
+    {
+      "feature": "SSLfinal_State",
+      "label_es": "Estado certificado SSL",
+      "family": "SSL/TLS",
+      "pr_drop_mean": 0.0525,
+      "pr_drop_std": 0.0038,
+      "roc_drop_mean": 0.0445,
+      "roc_drop_std": 0.0029
+    },
+    {
+      "feature": "Prefix_Suffix",
+      "label_es": "Guion '-' en dominio",
+      "family": "URL/Lexical",
+      "pr_drop_mean": 0.0268,
+      "pr_drop_std": 0.003,
+      "roc_drop_mean": 0.0319,
+      "roc_drop_std": 0.0043
+    },
+    {
+      "feature": "SFH",
+      "label_es": "Form handler (SFH)",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.0068,
+      "pr_drop_std": 0.0002,
+      "roc_drop_mean": 0.0073,
+      "roc_drop_std": 0.0004
+    },
+    {
+      "feature": "web_traffic",
+      "label_es": "Tráfico web (ranking)",
+      "family": "DNS/Reputation",
+      "pr_drop_mean": 0.0062,
+      "pr_drop_std": 0.0009,
+      "roc_drop_mean": 0.0052,
+      "roc_drop_std": 0.0006
+    },
+    {
+      "feature": "having_IP_Address",
+      "label_es": "IP literal en URL",
+      "family": "URL/Lexical",
+      "pr_drop_mean": 0.0048,
+      "pr_drop_std": 0.0012,
+      "roc_drop_mean": 0.0039,
+      "roc_drop_std": 0.0009
+    },
+    {
+      "feature": "Links_pointing_to_page",
+      "label_es": "Enlaces entrantes",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.0046,
+      "pr_drop_std": 0.0011,
+      "roc_drop_mean": 0.0039,
+      "roc_drop_std": 0.0007
+    },
+    {
+      "feature": "having_Sub_Domain",
+      "label_es": "Exceso subdominios",
+      "family": "URL/Lexical",
+      "pr_drop_mean": 0.0045,
+      "pr_drop_std": 0.0007,
+      "roc_drop_mean": 0.0041,
+      "roc_drop_std": 0.0006
+    },
+    {
+      "feature": "Links_in_tags",
+      "label_es": "Enlaces en meta/script",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.0044,
+      "pr_drop_std": 0.001,
+      "roc_drop_mean": 0.0043,
+      "roc_drop_std": 0.0009
+    },
+    {
+      "feature": "Google_Index",
+      "label_es": "Indexación en buscador",
+      "family": "DNS/Reputation",
+      "pr_drop_mean": 0.0035,
+      "pr_drop_std": 0.001,
+      "roc_drop_mean": 0.003,
+      "roc_drop_std": 0.0007
+    },
+    {
+      "feature": "DNSRecord",
+      "label_es": "Registro DNS válido",
+      "family": "DNS/Reputation",
+      "pr_drop_mean": 0.0032,
+      "pr_drop_std": 0.0003,
+      "roc_drop_mean": 0.0028,
+      "roc_drop_std": 0.0004
+    },
+    {
+      "feature": "port",
+      "label_es": "Puerto no estándar",
+      "family": "URL/Lexical",
+      "pr_drop_mean": 0.0028,
+      "pr_drop_std": 0.0007,
+      "roc_drop_mean": 0.0022,
+      "roc_drop_std": 0.0004
+    },
+    {
+      "feature": "Shortining_Service",
+      "label_es": "Acortador de URL",
+      "family": "URL/Lexical",
+      "pr_drop_mean": 0.0026,
+      "pr_drop_std": 0.0004,
+      "roc_drop_mean": 0.0025,
+      "roc_drop_std": 0.0004
+    },
+    {
+      "feature": "Redirect",
+      "label_es": "Cadena redirecciones",
+      "family": "URL/Lexical",
+      "pr_drop_mean": 0.0022,
+      "pr_drop_std": 0.0006,
+      "roc_drop_mean": 0.0014,
+      "roc_drop_std": 0.0005
+    },
+    {
+      "feature": "Favicon",
+      "label_es": "Favicon externo",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.002,
+      "pr_drop_std": 0.0002,
+      "roc_drop_mean": 0.0022,
+      "roc_drop_std": 0.0003
+    },
+    {
+      "feature": "HTTPS_token",
+      "label_es": "Token 'https' engañoso",
+      "family": "URL/Lexical",
+      "pr_drop_mean": 0.0014,
+      "pr_drop_std": 0.0004,
+      "roc_drop_mean": 0.0012,
+      "roc_drop_std": 0.0004
+    },
+    {
+      "feature": "Submitting_to_email",
+      "label_es": "Envío a email",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.0014,
+      "pr_drop_std": 0.0003,
+      "roc_drop_mean": 0.0014,
+      "roc_drop_std": 0.0002
+    },
+    {
+      "feature": "having_At_Symbol",
+      "label_es": "Símbolo '@' en URL",
+      "family": "URL/Lexical",
+      "pr_drop_mean": 0.0009,
+      "pr_drop_std": 0.0002,
+      "roc_drop_mean": 0.0009,
+      "roc_drop_std": 0.0001
+    },
+    {
+      "feature": "Abnormal_URL",
+      "label_es": "URL anómala WHOIS",
+      "family": "URL/Lexical",
+      "pr_drop_mean": 0.0009,
+      "pr_drop_std": 0.0002,
+      "roc_drop_mean": 0.001,
+      "roc_drop_std": 0.0002
+    },
+    {
+      "feature": "Request_URL",
+      "label_es": "Recursos externos",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.0009,
+      "pr_drop_std": 0.0006,
+      "roc_drop_mean": 0.0006,
+      "roc_drop_std": 0.0005
+    },
+    {
+      "feature": "Page_Rank",
+      "label_es": "PageRank del dominio",
+      "family": "DNS/Reputation",
+      "pr_drop_mean": 0.0004,
+      "pr_drop_std": 0.0001,
+      "roc_drop_mean": 0.0005,
+      "roc_drop_std": 0.0001
+    },
+    {
+      "feature": "double_slash_redirecting",
+      "label_es": "Doble '//' redirección",
+      "family": "URL/Lexical",
+      "pr_drop_mean": 0.0003,
+      "pr_drop_std": 0.0001,
+      "roc_drop_mean": 0.0003,
+      "roc_drop_std": 0.0001
+    },
+    {
+      "feature": "on_mouseover",
+      "label_es": "Ocultación barra estado",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.0003,
+      "pr_drop_std": 0.0002,
+      "roc_drop_mean": 0.0001,
+      "roc_drop_std": 0.0002
+    },
+    {
+      "feature": "Iframe",
+      "label_es": "Iframe oculto",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.0003,
+      "pr_drop_std": 0.0001,
+      "roc_drop_mean": 0.0003,
+      "roc_drop_std": 0.0001
+    },
+    {
+      "feature": "Statistical_report",
+      "label_es": "Listas negras/reporte",
+      "family": "DNS/Reputation",
+      "pr_drop_mean": 0.0003,
+      "pr_drop_std": 0.0004,
+      "roc_drop_mean": 0.0002,
+      "roc_drop_std": 0.0004
+    },
+    {
+      "feature": "popUpWidnow",
+      "label_es": "Ventanas emergentes",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.0002,
+      "pr_drop_std": 0.0001,
+      "roc_drop_mean": 0.0,
+      "roc_drop_std": 0.0001
+    },
+    {
+      "feature": "age_of_domain",
+      "label_es": "Antigüedad del dominio",
+      "family": "DNS/Reputation",
+      "pr_drop_mean": 0.0001,
+      "pr_drop_std": 0.0001,
+      "roc_drop_mean": -0.0,
+      "roc_drop_std": 0.0001
+    },
+    {
+      "feature": "RightClick",
+      "label_es": "Bloqueo clic derecho",
+      "family": "HTML/DOM",
+      "pr_drop_mean": 0.0,
+      "pr_drop_std": 0.0001,
+      "roc_drop_mean": -0.0,
+      "roc_drop_std": 0.0001
+    },
+    {
+      "feature": "Domain_registeration_length",
+      "label_es": "Duración registro dom.",
+      "family": "DNS/Reputation",
+      "pr_drop_mean": 0.0,
+      "pr_drop_std": 0.0001,
+      "roc_drop_mean": 0.0,
+      "roc_drop_std": 0.0
+    },
+    {
+      "feature": "URL_Length",
+      "label_es": "Longitud de URL",
+      "family": "URL/Lexical",
+      "pr_drop_mean": -0.0001,
+      "pr_drop_std": 0.0001,
+      "roc_drop_mean": -0.0002,
+      "roc_drop_std": 0.0002
+    }
+  ],
+  "example_site_explanation": {
+    "site_id": 45,
+    "explanation": {
+      "base_intercept": -0.980216,
+      "raw_logit": 2.07295,
+      "prob_phishing_raw": 0.8882,
+      "prob_phishing_calibrated": 0.8748,
+      "mondrian_prediction_set": "SINGLE_PHISHING",
+      "recommended_action": "AUTO_BLOCK_AND_LOG_SIEM",
+      "human_oversight_required": true,
+      "contributions": [
+        {
+          "feature": "having_IP_Address",
+          "label_es": "IP literal en URL",
+          "family": "URL/Lexical",
+          "value": 1,
+          "contribution": -0.481235,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "URL_Length",
+          "label_es": "Longitud de URL",
+          "family": "URL/Lexical",
+          "value": -1,
+          "contribution": -0.081174,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Shortining_Service",
+          "label_es": "Acortador de URL",
+          "family": "URL/Lexical",
+          "value": 1,
+          "contribution": 0.151281,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "having_At_Symbol",
+          "label_es": "Símbolo '@' en URL",
+          "family": "URL/Lexical",
+          "value": -1,
+          "contribution": 0.63171,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "double_slash_redirecting",
+          "label_es": "Doble '//' redirección",
+          "family": "URL/Lexical",
+          "value": 1,
+          "contribution": 0.036921,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Prefix_Suffix",
+          "label_es": "Guion '-' en dominio",
+          "family": "URL/Lexical",
+          "value": -1,
+          "contribution": 0.745202,
+          "mitre_attack": "T1583.001",
+          "analyst_action": "Comprobar typosquatting / marca suplantada en DNS"
+        },
+        {
+          "feature": "having_Sub_Domain",
+          "label_es": "Exceso subdominios",
+          "family": "URL/Lexical",
+          "value": 0,
+          "contribution": 0.040698,
+          "mitre_attack": "T1583.001",
+          "analyst_action": "Revisar subdominio anidado contra inventario corporativo"
+        },
+        {
+          "feature": "port",
+          "label_es": "Puerto no estándar",
+          "family": "URL/Lexical",
+          "value": 1,
+          "contribution": -0.156972,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "HTTPS_token",
+          "label_es": "Token 'https' engañoso",
+          "family": "URL/Lexical",
+          "value": 1,
+          "contribution": 0.102363,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Abnormal_URL",
+          "label_es": "URL anómala WHOIS",
+          "family": "URL/Lexical",
+          "value": -1,
+          "contribution": -0.500668,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Redirect",
+          "label_es": "Cadena redirecciones",
+          "family": "URL/Lexical",
+          "value": 0,
+          "contribution": -0.173364,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Favicon",
+          "label_es": "Favicon externo",
+          "family": "HTML/DOM",
+          "value": 1,
+          "contribution": 0.184358,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Request_URL",
+          "label_es": "Recursos externos",
+          "family": "HTML/DOM",
+          "value": 1,
+          "contribution": -0.231402,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Inspeccionar carga de scripts/imágenes desde terceros"
+        },
+        {
+          "feature": "URL_of_Anchor",
+          "label_es": "Anclas externas sospech.",
+          "family": "HTML/DOM",
+          "value": -1,
+          "contribution": 2.97943,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Aislar enlace y analizar destino en sandbox DOM"
+        },
+        {
+          "feature": "Links_in_tags",
+          "label_es": "Enlaces en meta/script",
+          "family": "HTML/DOM",
+          "value": 1,
+          "contribution": -0.934746,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Validar integridad de recursos embebidos HTML"
+        },
+        {
+          "feature": "SFH",
+          "label_es": "Form handler (SFH)",
+          "family": "HTML/DOM",
+          "value": -1,
+          "contribution": 0.369238,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Bloquear envío de formularios a dominios externos"
+        },
+        {
+          "feature": "Submitting_to_email",
+          "label_es": "Envío a email",
+          "family": "HTML/DOM",
+          "value": -1,
+          "contribution": -0.651151,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "on_mouseover",
+          "label_es": "Ocultación barra estado",
+          "family": "HTML/DOM",
+          "value": 1,
+          "contribution": -0.063514,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "RightClick",
+          "label_es": "Bloqueo clic derecho",
+          "family": "HTML/DOM",
+          "value": 1,
+          "contribution": -0.013254,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "popUpWidnow",
+          "label_es": "Ventanas emergentes",
+          "family": "HTML/DOM",
+          "value": 1,
+          "contribution": -0.049346,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Iframe",
+          "label_es": "Iframe oculto",
+          "family": "HTML/DOM",
+          "value": 1,
+          "contribution": 0.049372,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Links_pointing_to_page",
+          "label_es": "Enlaces entrantes",
+          "family": "HTML/DOM",
+          "value": 1,
+          "contribution": -0.656671,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "SSLfinal_State",
+          "label_es": "Estado certificado SSL",
+          "family": "SSL/TLS",
+          "value": -1,
+          "contribution": 2.064833,
+          "mitre_attack": "T1588.004",
+          "analyst_action": "Verificar cadena CA, fecha emisión y CT logs (ISO A.8.23)"
+        },
+        {
+          "feature": "Domain_registeration_length",
+          "label_es": "Duración registro dom.",
+          "family": "DNS/Reputation",
+          "value": -1,
+          "contribution": 0.01982,
+          "mitre_attack": "T1583.001",
+          "analyst_action": "Alerta WHOIS: registro corto típico de campaña efímera"
+        },
+        {
+          "feature": "age_of_domain",
+          "label_es": "Antigüedad del dominio",
+          "family": "DNS/Reputation",
+          "value": -1,
+          "contribution": 0.129612,
+          "mitre_attack": "T1583.001",
+          "analyst_action": "Evaluar política proxy para dominios < 6 meses"
+        },
+        {
+          "feature": "DNSRecord",
+          "label_es": "Registro DNS válido",
+          "family": "DNS/Reputation",
+          "value": 1,
+          "contribution": -0.308252,
+          "mitre_attack": "T1583.001",
+          "analyst_action": "Contrastación DNS pasivo y SPF/DKIM/DMARC"
+        },
+        {
+          "feature": "web_traffic",
+          "label_es": "Tráfico web (ranking)",
+          "family": "DNS/Reputation",
+          "value": 1,
+          "contribution": -0.517233,
+          "mitre_attack": "T1583.001",
+          "analyst_action": "Tratar dominio recién registrado con cuarentena de navegación"
+        },
+        {
+          "feature": "Page_Rank",
+          "label_es": "PageRank del dominio",
+          "family": "DNS/Reputation",
+          "value": -1,
+          "contribution": 0.07076,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Google_Index",
+          "label_es": "Indexación en buscador",
+          "family": "DNS/Reputation",
+          "value": 1,
+          "contribution": -0.209733,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Statistical_report",
+          "label_es": "Listas negras/reporte",
+          "family": "DNS/Reputation",
+          "value": -1,
+          "contribution": 0.506283,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Correlacionar IOC en feeds MISP / SIEM"
+        }
+      ],
+      "top_risk_drivers": [
+        {
+          "feature": "URL_of_Anchor",
+          "label_es": "Anclas externas sospech.",
+          "family": "HTML/DOM",
+          "value": -1,
+          "contribution": 2.97943,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Aislar enlace y analizar destino en sandbox DOM"
+        },
+        {
+          "feature": "SSLfinal_State",
+          "label_es": "Estado certificado SSL",
+          "family": "SSL/TLS",
+          "value": -1,
+          "contribution": 2.064833,
+          "mitre_attack": "T1588.004",
+          "analyst_action": "Verificar cadena CA, fecha emisión y CT logs (ISO A.8.23)"
+        },
+        {
+          "feature": "Prefix_Suffix",
+          "label_es": "Guion '-' en dominio",
+          "family": "URL/Lexical",
+          "value": -1,
+          "contribution": 0.745202,
+          "mitre_attack": "T1583.001",
+          "analyst_action": "Comprobar typosquatting / marca suplantada en DNS"
+        },
+        {
+          "feature": "having_At_Symbol",
+          "label_es": "Símbolo '@' en URL",
+          "family": "URL/Lexical",
+          "value": -1,
+          "contribution": 0.63171,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Statistical_report",
+          "label_es": "Listas negras/reporte",
+          "family": "DNS/Reputation",
+          "value": -1,
+          "contribution": 0.506283,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Correlacionar IOC en feeds MISP / SIEM"
+        }
+      ],
+      "top_safe_drivers": [
+        {
+          "feature": "Links_in_tags",
+          "label_es": "Enlaces en meta/script",
+          "family": "HTML/DOM",
+          "value": 1,
+          "contribution": -0.934746,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Validar integridad de recursos embebidos HTML"
+        },
+        {
+          "feature": "Links_pointing_to_page",
+          "label_es": "Enlaces entrantes",
+          "family": "HTML/DOM",
+          "value": 1,
+          "contribution": -0.656671,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "Submitting_to_email",
+          "label_es": "Envío a email",
+          "family": "HTML/DOM",
+          "value": -1,
+          "contribution": -0.651151,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        },
+        {
+          "feature": "web_traffic",
+          "label_es": "Tráfico web (ranking)",
+          "family": "DNS/Reputation",
+          "value": 1,
+          "contribution": -0.517233,
+          "mitre_attack": "T1583.001",
+          "analyst_action": "Tratar dominio recién registrado con cuarentena de navegación"
+        },
+        {
+          "feature": "Abnormal_URL",
+          "label_es": "URL anómala WHOIS",
+          "family": "URL/Lexical",
+          "value": -1,
+          "contribution": -0.500668,
+          "mitre_attack": "T1566.002",
+          "analyst_action": "Revisar telemetría del proxy/navegador (ISO A.8.23)"
+        }
+      ]
+    }
+  },
+  "sqlite_ledger_rows": 72,
+  "sqlite_ledger_valid": true,
+  "sqlite_ledger_head_hash": "0007107f2c7beb0c84ab4e7d059982b56c23b972d46640199a01619c26bc21e0"
+}

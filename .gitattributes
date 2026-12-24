@@ -1,0 +1,4 @@
+data/raw/*.csv -text
+results/*.csv -text
+*.sqlite binary
+*.png binary

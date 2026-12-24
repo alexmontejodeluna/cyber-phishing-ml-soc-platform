@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyber-phishing-ml-soc-platform"
+version = "1.0.0"
+description = "Full-stack real-data SOC phishing defense platform on 11,055 websites (UCI #327, CC BY 4.0): Medallion SQLite, pure-NumPy IRLS/GBT/Platt/PAVA, 95% Mondrian Conformal HITL, asymmetric SOC cost cascade, HTTPS/Zero-Day evasion stress tests, 5-fold CV, MITRE/NIS2 governance, FastAPI & 6-tab Studio."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Alejandro Montejo de Luna" }]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+soc-phish = "cyber_soc_platform.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
