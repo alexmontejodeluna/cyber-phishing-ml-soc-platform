@@ -1268,7 +1268,304 @@
       ]
     }
   },
-  "sqlite_ledger_rows": 72,
+  "hardening_benchmark": {
+    "t_std_sla5": 0.54,
+    "t_hard_sla5": 0.53,
+    "unconstrained_std_thr": 0.02,
+    "rows": [
+      {
+        "scenario": "clean",
+        "label_es": "Holdout real limpio",
+        "model": "standard_gbt_sla5",
+        "model_label": "GBT estándar (SLA 5 %)",
+        "threshold": 0.54,
+        "roc_auc": 0.9824,
+        "pr_auc": 0.9802,
+        "brier": 0.0521,
+        "ece": 0.0184,
+        "recall": 0.8979,
+        "fpr": 0.0463,
+        "fn_missed_breaches": 100,
+        "fp_false_blocks": 57,
+        "total_cost_eur": 451425.0
+      },
+      {
+        "scenario": "clean",
+        "label_es": "Holdout real limpio",
+        "model": "hardened_gbt_sla5",
+        "model_label": "GBT hardened (SLA 5 %)",
+        "threshold": 0.53,
+        "roc_auc": 0.9775,
+        "pr_auc": 0.9754,
+        "brier": 0.0576,
+        "ece": 0.0148,
+        "recall": 0.8825,
+        "fpr": 0.0536,
+        "fn_missed_breaches": 115,
+        "fp_false_blocks": 66,
+        "total_cost_eur": 519150.0
+      },
+      {
+        "scenario": "https_evasion",
+        "label_es": "Evasión HTTPS válido",
+        "model": "standard_gbt_sla5",
+        "model_label": "GBT estándar (SLA 5 %)",
+        "threshold": 0.54,
+        "roc_auc": 0.946,
+        "pr_auc": 0.9393,
+        "brier": 0.1111,
+        "ece": 0.092,
+        "recall": 0.6946,
+        "fpr": 0.0463,
+        "fn_missed_breaches": 299,
+        "fp_false_blocks": 57,
+        "total_cost_eur": 1346925.0
+      },
+      {
+        "scenario": "https_evasion",
+        "label_es": "Evasión HTTPS válido",
+        "model": "hardened_gbt_sla5",
+        "model_label": "GBT hardened (SLA 5 %)",
+        "threshold": 0.53,
+        "roc_auc": 0.9762,
+        "pr_auc": 0.9715,
+        "brier": 0.0664,
+        "ece": 0.0413,
+        "recall": 0.8345,
+        "fpr": 0.0536,
+        "fn_missed_breaches": 162,
+        "fp_false_blocks": 66,
+        "total_cost_eur": 730650.0
+      },
+      {
+        "scenario": "zeroday_blind",
+        "label_es": "Punto ciego Zero-Day",
+        "model": "standard_gbt_sla5",
+        "model_label": "GBT estándar (SLA 5 %)",
+        "threshold": 0.54,
+        "roc_auc": 0.9736,
+        "pr_auc": 0.9728,
+        "brier": 0.0683,
+        "ece": 0.0669,
+        "recall": 0.9346,
+        "fpr": 0.1006,
+        "fn_missed_breaches": 64,
+        "fp_false_blocks": 124,
+        "total_cost_eur": 291100.0
+      },
+      {
+        "scenario": "zeroday_blind",
+        "label_es": "Punto ciego Zero-Day",
+        "model": "hardened_gbt_sla5",
+        "model_label": "GBT hardened (SLA 5 %)",
+        "threshold": 0.53,
+        "roc_auc": 0.9726,
+        "pr_auc": 0.9715,
+        "brier": 0.0622,
+        "ece": 0.0254,
+        "recall": 0.8917,
+        "fpr": 0.0641,
+        "fn_missed_breaches": 106,
+        "fp_false_blocks": 79,
+        "total_cost_eur": 478975.0
+      }
+    ],
+    "zeroday_unconstrained_baseline": {
+      "scenario": "zeroday_blind",
+      "label_es": "Punto ciego Zero-Day",
+      "model": "standard_gbt_t020",
+      "model_label": "GBT estándar (t*=0.020)",
+      "threshold": 0.02,
+      "roc_auc": 0.9736,
+      "pr_auc": 0.9728,
+      "brier": 0.0683,
+      "ece": 0.0669,
+      "recall": 1.0,
+      "fpr": 0.8596,
+      "fn_missed_breaches": 0,
+      "fp_false_blocks": 1059,
+      "total_cost_eur": 26475.0
+    },
+    "sla_3zone_standard": {
+      "t_allow": 0.2255,
+      "t_block": 0.72,
+      "max_auto_fpr_target": 0.03,
+      "max_hitl_rate_target": 0.1,
+      "auto_block_count": 868,
+      "hitl_count": 211,
+      "auto_allow_count": 1132,
+      "hitl_rate": 0.0954,
+      "auto_fpr": 0.0252,
+      "auto_recall": 0.855,
+      "effective_recall": 0.9612,
+      "fn_missed_breaches": 38,
+      "fp_false_blocks": 31,
+      "total_cost_eur": 174307.0
+    },
+    "sla_3zone_hardened": {
+      "t_allow": 0.2408,
+      "t_block": 0.71,
+      "max_auto_fpr_target": 0.03,
+      "max_hitl_rate_target": 0.1,
+      "auto_block_count": 847,
+      "hitl_count": 210,
+      "auto_allow_count": 1154,
+      "hitl_rate": 0.095,
+      "auto_fpr": 0.0276,
+      "auto_recall": 0.8304,
+      "effective_recall": 0.9438,
+      "fn_missed_breaches": 55,
+      "fp_false_blocks": 34,
+      "total_cost_eur": 250870.0
+    }
+  },
+  "slice_audit_4axis": [
+    {
+      "axis": "ssl_regime",
+      "label_es": "Régimen SSL",
+      "std_max_fpr_gap": 0.5156,
+      "hard_max_fpr_gap": 0.5294,
+      "std_max_fnr_gap": 0.5876,
+      "hard_max_fnr_gap": 0.6146,
+      "groups": [
+        {
+          "group": "SSL válido (+1)",
+          "n": 1290,
+          "base_rate": 0.1225,
+          "std_recall": 0.4051,
+          "std_fpr": 0.0044,
+          "std_fnr": 0.5949,
+          "std_ece": 0.027,
+          "hard_recall": 0.3671,
+          "hard_fpr": 0.0106,
+          "hard_fnr": 0.6329,
+          "hard_ece": 0.0229
+        },
+        {
+          "group": "Sin SSL válido (-1/0)",
+          "n": 921,
+          "base_rate": 0.8914,
+          "std_recall": 0.9927,
+          "std_fpr": 0.52,
+          "std_fnr": 0.0073,
+          "std_ece": 0.0209,
+          "hard_recall": 0.9817,
+          "hard_fpr": 0.54,
+          "hard_fnr": 0.0183,
+          "hard_ece": 0.0151
+        }
+      ]
+    },
+    {
+      "axis": "url_length",
+      "label_es": "Longitud de URL",
+      "std_max_fpr_gap": 0.0273,
+      "hard_max_fpr_gap": 0.0245,
+      "std_max_fnr_gap": 0.0352,
+      "hard_max_fnr_gap": 0.0782,
+      "groups": [
+        {
+          "group": "URL corta (+1)",
+          "n": 385,
+          "base_rate": 0.361,
+          "std_recall": 0.9281,
+          "std_fpr": 0.0244,
+          "std_fnr": 0.0719,
+          "std_ece": 0.0292,
+          "hard_recall": 0.9496,
+          "hard_fpr": 0.0732,
+          "hard_fnr": 0.0504,
+          "hard_ece": 0.0613
+        },
+        {
+          "group": "URL larga/susp. (-1/0)",
+          "n": 1826,
+          "base_rate": 0.46,
+          "std_recall": 0.8929,
+          "std_fpr": 0.0517,
+          "std_fnr": 0.1071,
+          "std_ece": 0.0204,
+          "hard_recall": 0.8714,
+          "hard_fpr": 0.0487,
+          "hard_fnr": 0.1286,
+          "hard_ece": 0.0255
+        }
+      ]
+    },
+    {
+      "axis": "web_traffic",
+      "label_es": "Tráfico web",
+      "std_max_fpr_gap": 0.0094,
+      "hard_max_fpr_gap": 0.0064,
+      "std_max_fnr_gap": 0.0183,
+      "hard_max_fnr_gap": 0.0106,
+      "groups": [
+        {
+          "group": "Tráfico alto (+1)",
+          "n": 1144,
+          "base_rate": 0.2544,
+          "std_recall": 0.9107,
+          "std_fpr": 0.0434,
+          "std_fnr": 0.0893,
+          "std_ece": 0.0281,
+          "hard_recall": 0.89,
+          "hard_fpr": 0.0516,
+          "hard_fnr": 0.11,
+          "hard_ece": 0.0371
+        },
+        {
+          "group": "Tráfico bajo/nulo (-1/0)",
+          "n": 1067,
+          "base_rate": 0.6448,
+          "std_recall": 0.8924,
+          "std_fpr": 0.0528,
+          "std_fnr": 0.1076,
+          "std_ece": 0.0363,
+          "hard_recall": 0.8794,
+          "hard_fpr": 0.058,
+          "hard_fnr": 0.1206,
+          "hard_ece": 0.0378
+        }
+      ]
+    },
+    {
+      "axis": "subdomains",
+      "label_es": "Subdominios",
+      "std_max_fpr_gap": 0.0308,
+      "hard_max_fpr_gap": 0.0367,
+      "std_max_fnr_gap": 0.1113,
+      "hard_max_fnr_gap": 0.1141,
+      "groups": [
+        {
+          "group": "Sin exceso (+1)",
+          "n": 828,
+          "base_rate": 0.2053,
+          "std_recall": 0.8059,
+          "std_fpr": 0.0319,
+          "std_fnr": 0.1941,
+          "std_ece": 0.0169,
+          "hard_recall": 0.7882,
+          "hard_fpr": 0.0365,
+          "hard_fnr": 0.2118,
+          "hard_ece": 0.0156
+        },
+        {
+          "group": "Multi-subdominio (-1/0)",
+          "n": 1383,
+          "base_rate": 0.585,
+          "std_recall": 0.9172,
+          "std_fpr": 0.0627,
+          "std_fnr": 0.0828,
+          "std_ece": 0.0238,
+          "hard_recall": 0.9023,
+          "hard_fpr": 0.0732,
+          "hard_fnr": 0.0977,
+          "hard_ece": 0.028
+        }
+      ]
+    }
+  ],
+  "sqlite_ledger_rows": 74,
   "sqlite_ledger_valid": true,
-  "sqlite_ledger_head_hash": "0007107f2c7beb0c84ab4e7d059982b56c23b972d46640199a01619c26bc21e0"
+  "sqlite_ledger_head_hash": "f84431799124b1064d8b7744e59f6bc601a568a2a8c412145ab727d42b369fba"
 }

@@ -20,6 +20,11 @@ from .data.ingest import (
 )
 from .evaluation.evasion import run_evasion_and_shift_tests
 from .evaluation.explain import compute_permutation_importance, explain_url_live, run_stratified_kfold_cv
+from .evaluation.hardening import (
+    benchmark_standard_vs_hardened,
+    run_4slice_operational_audit,
+    train_adversarially_hardened_gbt,
+)
 from .evaluation.metrics import (
     brier_score,
     ece_score,
@@ -40,9 +45,10 @@ from .models.linear import IRLSL2Logistic, PAVAIsoCalibrator, PlattCalibrator, S
 from .reporting.charts import (
     render_evasion_cascade_dashboard,
     render_explainability_cv_dashboard,
+    render_hardening_sla_dashboard,
     render_overview_dashboard,
 )
-from .web.studio_builder import build_6tab_soc_workbench
+from .web.studio_builder import build_7tab_soc_workbench
 
 SEED = 2026
 
@@ -151,6 +157,23 @@ def run_full_pipeline(
         X_t3, y, te_idx, _ssl_rule, _irls_fn, _gbt_fn, cost_thr=soc_cost["cost_optimal_threshold"], seed=seed,
     )
 
+    # v2.0: Adversarially-hardened GBT, 3-zone SLA policy & 4-slice operational reliability audit
+    m_hard_gbt, pl_hard_gbt = train_adversarially_hardened_gbt(X_t3[tr_idx], y_tr, X_t3[ca_idx], y_ca, seed=seed)
+
+    def _hard_fn(X_mat: np.ndarray) -> np.ndarray:
+        return pl_hard_gbt.transform(m_hard_gbt.predict_proba(X_mat))
+
+    p_hard_ca = _hard_fn(X_t3[ca_idx])
+    p_hard_te = _hard_fn(X_t3[te_idx])
+    hardening_benchmark = benchmark_standard_vs_hardened(
+        X_t3[te_idx], y_te, _gbt_fn, _hard_fn, y_ca, p_gbt_ca, p_hard_ca,
+        unconstrained_std_thr=soc_cost["cost_optimal_threshold"],
+    )
+    slice_audit_4axis = run_4slice_operational_audit(
+        X_t3[te_idx], y_te, p_gbt_te, p_hard_te,
+        hardening_benchmark["t_std_sla5"], hardening_benchmark["t_hard_sla5"],
+    )
+
     # 5-Fold Stratified CV across all 11,055 real websites
     cv_5fold = run_stratified_kfold_cv(X_t1, X_t2, X_t3, y, n_splits=5, seed=seed)
 
@@ -189,6 +212,8 @@ def run_full_pipeline(
     append_event(ledger_db, "CV_SUMMARY", "STRATIFIED_5FOLD", "RECORDED", {"n_models": len(cv_5fold), "n_splits": 5})
     append_event(ledger_db, "EVASION_SHIFT", "CROSS_REGIME_SSL", "RECORDED", evasion_out["ssl_regime_shift"])
     append_event(ledger_db, "EXPLAINABILITY", "PERMUTATION_30F", "RECORDED", {"top_feature": perm_imp[0]["feature"], "pr_drop": perm_imp[0]["pr_drop_mean"]})
+    append_event(ledger_db, "HARDENING_AUDIT", "STD_VS_HARDENED_GBT", "RECORDED", {"t_std_sla5": hardening_benchmark["t_std_sla5"], "t_hard_sla5": hardening_benchmark["t_hard_sla5"]})
+    append_event(ledger_db, "SLICE_RELIABILITY_AUDIT", "FOUR_AXIS_AUDIT", "RECORDED", {"n_axes": len(slice_audit_4axis)})
     for i in range(min(50, len(meta_te))):
         append_event(
             ledger_db, "SOC_HITL_QUEUE", f"SITE-{meta_te[i]['site_id']}",
@@ -225,6 +250,8 @@ def run_full_pipeline(
         "cv_5fold": cv_5fold,
         "permutation_importance": perm_imp,
         "example_site_explanation": example_site,
+        "hardening_benchmark": hardening_benchmark,
+        "slice_audit_4axis": slice_audit_4axis,
         "sqlite_ledger_rows": int(ledger_status["rows_checked"]),
         "sqlite_ledger_valid": bool(ledger_status["valid"]),
         "sqlite_ledger_head_hash": str(ledger_status.get("head_hash", "")),
@@ -238,6 +265,7 @@ def run_full_pipeline(
     render_overview_dashboard(metrics, a_dir / "soc_platform_overview.png")
     render_evasion_cascade_dashboard(metrics, a_dir / "soc_evasion_and_cascade.png")
     render_explainability_cv_dashboard(metrics, a_dir / "soc_explainability_cv.png")
+    render_hardening_sla_dashboard(metrics, a_dir / "soc_hardening_and_sla.png")
 
     holdout_sample = [
         {
@@ -249,7 +277,7 @@ def run_full_pipeline(
         }
         for i in range(min(150, len(meta_te)))
     ]
-    build_6tab_soc_workbench(
+    build_7tab_soc_workbench(
         {
             "metrics": metrics,
             "live_model": live_model,

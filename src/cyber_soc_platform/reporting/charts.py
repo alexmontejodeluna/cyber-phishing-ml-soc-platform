@@ -387,3 +387,127 @@ def render_explainability_cv_dashboard(metrics: dict[str, Any], out_path: Path) 
     fig.subplots_adjust(left=0.135, right=0.975, top=0.88, bottom=0.085, wspace=0.38, hspace=0.35)
     fig.savefig(out_path, dpi=180, facecolor="#ffffff")
     plt.close(fig)
+
+
+def render_hardening_sla_dashboard(metrics: dict[str, Any], out_path: Path) -> None:
+    """4th 180-dpi 4-panel dashboard: Adversarial Hardening, Zero-Day Alert Fatigue, 4-Slice Audit & 3-Zone SLA."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    _apply_style()
+
+    fig, axes = plt.subplots(2, 2, figsize=(16.0, 9.8), dpi=180)
+    fig.patch.set_facecolor("#ffffff")
+    fig.suptitle(
+        "Hardening Adversarial, Control de Alert Fatigue (SLA 5 %), 4 Slices y Triage 3 Zonas (UCI #327)",
+        fontsize=14.6,
+        fontweight="bold",
+        color="#0f172a",
+        y=0.97,
+    )
+    fig.text(
+        0.5, 0.935,
+        "v2.0 · GBT estándar vs entrenamiento aumentado (HTTPS + Zero-Day) · Presupuesto FPR ≤ 5 % · Holdout real n = 2.211",
+        ha="center", fontsize=9.8, color="#475569",
+    )
+
+    hb = metrics["hardening_benchmark"]
+    rows = hb["rows"]
+    scenarios = ["clean", "https_evasion", "zeroday_blind"]
+    sc_labels = ["Holdout real\nlimpio", "Evasión HTTPS\nválido", "Punto ciego\nZero-Day"]
+
+    # Panel A: Recall % at FPR <= 5% SLA (annotated with FPR)
+    ax = axes[0, 0]
+    x = np.arange(len(scenarios))
+    w = 0.35
+    for idx_m, (mkey, mlabel, col) in enumerate([
+        ("standard_gbt_sla5", "GBT estándar (SLA 5 %)", "#2563eb"),
+        ("hardened_gbt_sla5", "GBT hardened (SLA 5 %)", "#059669"),
+    ]):
+        recs = [next(r for r in rows if r["scenario"] == sc and r["model"] == mkey)["recall"] * 100 for sc in scenarios]
+        fprs = [next(r for r in rows if r["scenario"] == sc and r["model"] == mkey)["fpr"] * 100 for sc in scenarios]
+        bars = ax.bar(x + (idx_m - 0.5) * w, recs, w, color=col, label=mlabel)
+        for bar, rv, fv in zip(bars, recs, fprs):
+            ax.text(bar.get_x() + bar.get_width() / 2, rv + 1.8, f"{rv:.1f}%\n(FPR {fv:.1f}%)", ha="center", va="bottom", fontsize=6.7, fontweight="bold")
+    ax.set_xticks(x)
+    ax.set_xticklabels(sc_labels, fontsize=8.7)
+    ax.set_ylim(0, 134)
+    ax.set_ylabel("Recall de phishing (%)")
+    ax.set_title("A. Recall y FPR bajo evasión con presupuesto SLA 5 %", fontsize=10.8, fontweight="bold", pad=10)
+    ax.legend(loc="upper center", ncol=2, fontsize=7.8, frameon=True)
+
+    # Panel B: Zero-Day Alert Fatigue (FPR %) vs SOC Cost (k€)
+    ax = axes[0, 1]
+    zd_unc = hb["zeroday_unconstrained_baseline"]
+    zd_std = next(r for r in rows if r["scenario"] == "zeroday_blind" and r["model"] == "standard_gbt_sla5")
+    zd_hrd = next(r for r in rows if r["scenario"] == "zeroday_blind" and r["model"] == "hardened_gbt_sla5")
+    b_labs = ["Estándar\n(t*=0,020 sin SLA)", "Estándar\n(SLA 5 %)", "Hardened\n(SLA 5 %)"]
+    b_fprs = [zd_unc["fpr"] * 100, zd_std["fpr"] * 100, zd_hrd["fpr"] * 100]
+    b_costs = [zd_unc["total_cost_eur"] / 1000.0, zd_std["total_cost_eur"] / 1000.0, zd_hrd["total_cost_eur"] / 1000.0]
+    b_cols = ["#dc2626", "#d97706", "#059669"]
+    xb = np.arange(len(b_labs))
+    bars_b = ax.bar(xb, b_fprs, width=0.55, color=b_cols)
+    for bar, fv, ck in zip(bars_b, b_fprs, b_costs):
+        ax.text(bar.get_x() + bar.get_width() / 2, fv + 2.2, f"FPR {fv:.1f}%\n(€{ck:,.1f}k)", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
+    ax.set_xticks(xb)
+    ax.set_xticklabels(b_labs, fontsize=8.4)
+    ax.set_ylim(0, max(b_fprs) + 28)
+    ax.set_ylabel("Falsos positivos en tráfico legítimo (%)")
+    ax.set_title("B. Control de fatiga de alertas en punto ciego Zero-Day", fontsize=10.8, fontweight="bold", pad=10)
+
+    # Panel C: 4-Slice Operational Reliability Audit (Max FPR gap pp)
+    ax = axes[1, 0]
+    slices = metrics["slice_audit_4axis"]
+    sl_labs = ["Régimen\nSSL", "Longitud\nURL", "Tráfico\nweb", "Sub-\ndominios"]
+    s_gaps = [s["std_max_fpr_gap"] * 100 for s in slices]
+    h_gaps = [s["hard_max_fpr_gap"] * 100 for s in slices]
+    xc = np.arange(len(slices))
+    wc = 0.35
+    bc1 = ax.bar(xc - wc / 2, s_gaps, wc, color="#2563eb", label="GBT estándar (ΔFPR pp)")
+    bc2 = ax.bar(xc + wc / 2, h_gaps, wc, color="#059669", label="GBT hardened (ΔFPR pp)")
+    for bars in (bc1, bc2):
+        for bar in bars:
+            h = bar.get_height()
+            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.5, f"{h:.1f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+    ax.set_xticks(xc)
+    ax.set_xticklabels(sl_labs, fontsize=8.7)
+    ax.set_ylim(0, max(max(s_gaps + h_gaps) + 6, 18))
+    ax.set_ylabel("Brecha máx. FPR entre subgrupos (pp)")
+    ax.set_title("C. Auditoría operativa en 4 ejes reales (brecha FPR)", fontsize=10.8, fontweight="bold", pad=10)
+    ax.legend(loc="upper right", fontsize=7.8, frameon=True)
+
+    # Panel D: 3-Zone SLA Traffic Split (Standard vs Hardened on clean holdout)
+    ax = axes[1, 1]
+    z_std = hb["sla_3zone_standard"]
+    z_hrd = hb["sla_3zone_hardened"]
+    n_tot = max(1, z_std["auto_block_count"] + z_std["hitl_count"] + z_std["auto_allow_count"])
+    z_labs = ["Auto-Block\n(FPR ≤ 3 %)", "Cola HITL\n(≤ 10 % tráfico)", "Auto-Allow\n(Bajo riesgo)"]
+    v_zs = [100 * z_std["auto_block_count"] / n_tot, 100 * z_std["hitl_count"] / n_tot, 100 * z_std["auto_allow_count"] / n_tot]
+    v_zh = [100 * z_hrd["auto_block_count"] / n_tot, 100 * z_hrd["hitl_count"] / n_tot, 100 * z_hrd["auto_allow_count"] / n_tot]
+    xd = np.arange(len(z_labs))
+    bd1 = ax.bar(xd - wc / 2, v_zs, wc, color="#2563eb", label="SLA 3 zonas · Estándar")
+    bd2 = ax.bar(xd + wc / 2, v_zh, wc, color="#059669", label="SLA 3 zonas · Hardened")
+    for bars in (bd1, bd2):
+        for bar in bars:
+            h = bar.get_height()
+            ax.text(bar.get_x() + bar.get_width() / 2, h + 1.4, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
+    ax.text(
+        0.50, 0.86,
+        f"Estándar: Rec. eff {z_std['effective_recall']*100:.1f}% · FPR {z_std['auto_fpr']*100:.1f}% · €{z_std['total_cost_eur']:,.0f}\n"
+        f"Hardened: Rec. eff {z_hrd['effective_recall']*100:.1f}% · FPR {z_hrd['auto_fpr']*100:.1f}% · €{z_hrd['total_cost_eur']:,.0f}",
+        transform=ax.transAxes, ha="center", va="top", fontsize=7.7, fontweight="bold",
+        color="#0f172a", bbox=dict(boxstyle="round,pad=0.28", facecolor="#f1f5f9", edgecolor="#94a3b8"),
+    )
+    ax.set_xticks(xd)
+    ax.set_xticklabels(z_labs, fontsize=8.6)
+    ax.set_ylim(0, max(max(v_zs + v_zh) + 22, 72))
+    ax.set_ylabel("Porcentaje del tráfico holdout (%)")
+    ax.set_title("D. Política SLA de 3 zonas (Auto-Block / HITL / Auto-Allow)", fontsize=10.8, fontweight="bold", pad=10)
+    ax.legend(loc="upper right", fontsize=7.6, frameon=True)
+
+    fig.text(
+        0.5, 0.015,
+        "Datos reales: UCI ML Repository #327 (Mohammad et al., 2012/2015, CC BY 4.0, n = 11.055 sitios web, 0 filas sintéticas). Código MIT · Alejandro Montejo de Luna.",
+        ha="center", fontsize=8.4, color="#475569",
+    )
+    fig.subplots_adjust(left=0.06, right=0.975, top=0.88, bottom=0.085, wspace=0.22, hspace=0.35)
+    fig.savefig(out_path, dpi=180, facecolor="#ffffff")
+    plt.close(fig)

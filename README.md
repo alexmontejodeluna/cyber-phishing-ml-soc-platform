@@ -1,17 +1,18 @@
-# `cyber-phishing-ml-soc-platform`
+# `cyber-phishing-ml-soc-platform` · v2.0.0
 
 **Plataforma real de defensa phishing SOC conforme a NIS2 e ISO/IEC 27001 `A.8.23` sobre 11.055 sitios web reales (UCI #327 · CC BY 4.0 · 0 filas sintéticas)**
 
 [![Tests CI](https://github.com/alexmontejodeluna/cyber-phishing-ml-soc-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/alexmontejodeluna/cyber-phishing-ml-soc-platform/actions/workflows/tests.yml)
 ![Python 3.11 | 3.12](https://img.shields.io/badge/Python-3.11%20%7C%203.12-blue)
+![Version 2.0.0](https://img.shields.io/badge/Version-2.0.0-purple)
 ![License MIT](https://img.shields.io/badge/Code-MIT-green)
 ![Dataset CC BY 4.0](https://img.shields.io/badge/Data-UCI%20%23327%20CC%20BY%204.0-orange)
 
-**[Abrir el Studio SOC interactivo de 6 pestañas (ES · offline)](https://alexmontejodeluna.github.io/cyber-phishing-ml-soc-platform/)** · **[Guía docente 16 h](docs/guia_docente_16h.md)** · **[Arquitectura Medallion](docs/arquitectura_medallion_soc.md)** · **[Rúbrica NIS2](docs/rubrica_soc_nis2.md)** · **[Dossier NIS2 generado](results/soc_ai_governance_dossier.md)**
+**[Abrir el Studio SOC interactivo de 7 pestañas (ES · offline)](https://alexmontejodeluna.github.io/cyber-phishing-ml-soc-platform/)** · **[Guía docente 16 h](docs/guia_docente_16h.md)** · **[Arquitectura Medallion](docs/arquitectura_medallion_soc.md)** · **[Rúbrica NIS2](docs/rubrica_soc_nis2.md)** · **[Dossier NIS2 generado](results/soc_ai_governance_dossier.md)**
 
 ---
 
-> **English executive summary** — A full-stack, real-data SOC phishing defense platform built on **11,055 real websites** (UCI ML Repository #327, Mohammad et al. 2012/2015, CC BY 4.0; **0 synthetic rows**, SHA-256 verified). It integrates a **telemetry-cost Medallion SQLite warehouse** (`Tier-1 URL 0.2 ms → Tier-2 HTML 45 ms → Tier-3 Full 180 ms`, 8 SQL assertions), **pure-NumPy** models (`IRLS L2`, depth-2 `GBT`, `Platt` & `PAVA`), **95% Mondrian Split Conformal HITL routing**, **asymmetric SOC cost optimization & latency-aware cascading** (`€4,500 FN / €25 FP / €12 HITL`), **HTTPS valid-cert & Zero-Day evasion stress tests**, **cross-regime SSL shift recalibration** (`ECE 0.4617 → 0.0165`, `−96.4%`), **5-fold stratified CV**, **30-feature permutation importance**, **exact MITRE ATT&CK additive log-odds attribution**, a **SHA-256 SQLite audit ledger** (`72` rows), a **13-endpoint Dockerized FastAPI service**, a **7-command CLI (`soc-phish`)**, **16 pytest checks** (`Python 3.11/3.12` CI), **3 × 4-panel dashboards (12 panels)**, and an **offline 6-tab HTML5 Studio**.
+> **English executive summary (v2.0.0)** — A full-stack, real-data SOC phishing defense platform built on **11,055 real websites** (UCI ML Repository #327, Mohammad et al. 2012/2015, CC BY 4.0; **0 synthetic rows**, SHA-256 verified). It integrates a **telemetry-cost Medallion SQLite warehouse** (`Tier-1 URL 0.2 ms → Tier-2 HTML 45 ms → Tier-3 Full 180 ms`, 8 SQL assertions), **pure-NumPy** models (`IRLS L2`, depth-2 `GBT`, `Platt` & `PAVA`), **adversarially-hardened GBT training** (`+30%` HTTPS-evasion + `+30%` Zero-Day reputation masking), **3-zone SLA triage** (`Auto-Block FPR ≤ 3%`, `HITL ≤ 10%`), **4-slice operational reliability audit**, **95% Mondrian Split Conformal HITL routing**, **asymmetric SOC cost optimization & latency-aware cascading** (`€4,500 FN / €25 FP / €12 HITL`), **cross-regime SSL shift recalibration** (`ECE 0.4617 → 0.0165`, `−96.4%`), **5-fold stratified CV**, **30-feature permutation importance**, **exact MITRE ATT&CK additive log-odds attribution**, a **SHA-256 SQLite audit ledger** (`74` rows), a **16-endpoint Dockerized FastAPI service**, an **8-command CLI (`soc-phish`)**, **21 pytest checks** (`Python 3.11/3.12` CI), **4 × 4-panel dashboards (16 panels)**, and an **offline 7-tab HTML5 Studio**.
 
 ---
 
@@ -28,6 +29,13 @@
 ![Evasión adversarial HTTPS/Zero-Day, cascada por latencia y cambio de régimen SSL](assets/soc_evasion_and_cascade.png)
 
 ![Validación cruzada 5-fold, importancia por permutación y explicación MITRE ATT&CK](assets/soc_explainability_cv.png)
+
+6. **Hardening adversarial, control de *alert fatigue* SLA `5 %`, 3 zonas y auditoría en 4 ejes (v2.0):**
+   - **Evasión HTTPS bajo SLA `FPR ≤ 5 %`:** `GBT hardened` (entrenado con `+30 %` evasión HTTPS y `+30 %` enmascaramiento Zero-Day) eleva el recall **`69,5 % → 83,5 %` (`+14,0 pp`)**, reduce **ECE un `−55,1 %` (`0,0920 → 0,0413`)** y evita **`137` brechas (`€1,35M → €730,7k`)**.
+   - **Fatiga de alertas en punto ciego Zero-Day:** `FPR` baja del **`86,0 %`** (`t*=0,020` sin SLA) a **`10,1 %`** (estándar SLA `5 %`) y **`6,4 %`** (hardened SLA `5 %`, `ECE 0,0669 → 0,0254`, `−62,0 %`), asumiendo honestamente mayor FN (`106` vs `64`) y un leve coste en limpio (`ROC 0,9824 → 0,9775`).
+   - **Brecha oculta en 4 ejes reales:** `URL length` (`ΔFPR 2,7 pp`), `web_traffic` (`0,9 pp`) y `subdomains` (`3,1 pp`) son equilibrados, mientras que **`ssl_regime` concentra una brecha de `51,6 / 52,9 pp` en FPR** (`0,4 %` en HTTPS válido vs `52,0 %` sin HTTPS) y **`58,8 / 61,5 pp` en FNR**.
+
+![Hardening adversarial, control de alert fatigue SLA 5 %, auditoría en 4 ejes y triage de 3 zonas](assets/soc_hardening_and_sla.png)
 
 ---
 
@@ -61,21 +69,38 @@ Dataset real: **UCI ML Repository #327** (Mohammad et al., 2012/2015, CC BY 4.0)
 | **`Cascada T1→T2→T3 (coste)`** | **`99.8 %`** | `53.9 %` | **`2`** | `664` | `0` | **`€25.600`** | **`136.6 ms`** |
 | **`Tier-3 Mondrian HITL (95 %)`** | **`96.6 %`** | **`4.7 %`** | `33` | **`58`** | `181` | `€152.122` | `180.0 ms` |
 
-- **Ledger SQLite SHA-256:** `72` filas encadenadas, `valid = True`.
+- **Ledger SQLite SHA-256:** `74` filas encadenadas, `valid = True`.
+
+### 4. Hardening adversarial (`SLA FPR ≤ 5 %`) y política 3 zonas (`v2.0.0`)
+
+| Escenario | Modelo | ROC-AUC | Recall | FPR | ECE | FN | Coste total |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Holdout limpio | `GBT estándar (SLA 5 %)` | **`0.9824`** | `89.8 %` | `4.6 %` | `0.0184` | `100` | `€451.425` |
+| Holdout limpio | `GBT hardened (SLA 5 %)` | `0.9775` | `88.3 %` | `5.4 %` | **`0.0148`** | `115` | `€519.150` |
+| Evasión HTTPS | `GBT estándar (SLA 5 %)` | `0.9460` | `69.5 %` | `4.6 %` | `0.0920` | `299` | `€1.346.925` |
+| **Evasión HTTPS** | **`GBT hardened (SLA 5 %)`** | **`0.9762`** | **`83.5 %`** | `5.4 %` | **`0.0413`** | **`162`** | **`€730.650`** |
+| Zero-Day (sin rep.) | `Estándar (t*=0.020 sin SLA)` | `0.9736` | `100.0 %` | `86.0 %` | `0.0669` | `0` | `€26.475` |
+| Zero-Day (sin rep.) | `GBT estándar (SLA 5 %)` | `0.9736` | `93.5 %` | `10.1 %` | `0.0669` | `64` | `€291.100` |
+| **Zero-Day (sin rep.)** | **`GBT hardened (SLA 5 %)`** | `0.9726` | `89.2 %` | **`6.4 %`** | **`0.0254`** | `106` | `€478.975` |
+
+- **Política SLA 3 zonas (`Auto-Block FPR ≤ 3 %`, `HITL ≤ 10 %`):** Estándar **`96,1 %` recall efectivo**, `2,5 %` FPR auto, `9,5 %` HITL (`211`), `€174.307` · Hardened `94,4 %` recall efectivo, `2,8 %` FPR auto, `9,5 %` HITL (`210`), `€250.870`.
 
 ---
 
-## Instalación rápida, CLI (`7` comandos) y FastAPI (`13` rutas)
+## Instalación rápida, CLI (`8` comandos) y FastAPI (`16` rutas)
 
 ```bash
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
 
-# Ejecutar pipeline completo (warehouse Medallion, 5-fold CV, 3 PNGs, dossier, ledger SHA-256 y Studio)
+# Ejecutar pipeline completo (warehouse Medallion, 5-fold CV, hardening, 4 PNGs, dossier, ledger SHA-256 y Studio)
 .venv\Scripts\python.exe -m cyber_soc_platform.cli.main run
 
-# Verificar SHA-256 raw, artefactos, 3 PNGs y cadena criptográfica SQLite
+# Verificar SHA-256 raw, artefactos, 4 PNGs y cadena criptográfica SQLite
 .venv\Scripts\python.exe -m cyber_soc_platform.cli.main verify-saved
+
+# Comparar GBT estándar vs hardened y política SLA 3 zonas
+.venv\Scripts\python.exe -m cyber_soc_platform.cli.main compare-hardening
 
 # Puntuar o explicar un sitio JSON con atribución exacta MITRE ATT&CK
 .venv\Scripts\python.exe -m cyber_soc_platform.cli.main score-json --file examples/sample_phishing_url.json
@@ -84,11 +109,11 @@ python -m venv .venv
 # Levantar API FastAPI (o: docker compose up --build)
 .venv\Scripts\python.exe -m cyber_soc_platform.cli.main serve --host 127.0.0.1 --port 8000
 
-# Suite automatizada (16/16 tests)
+# Suite automatizada (21/21 tests)
 .venv\Scripts\python.exe -m pytest -v --basetemp=.tmp_pytest
 ```
 
-Endpoints principales: `GET /health`, `POST /api/v1/score`, `POST /api/v1/explain`, `GET /api/v1/benchmark/summary`, `GET /api/v1/cv/summary`, `GET /api/v1/cost/summary`, `GET /api/v1/evasion/summary`, `GET /api/v1/explain/importance`, `GET /api/v1/ledger/verify`, `GET /api/v1/dossier.md`, `GET /api/v1/charts/{overview,evasion,explainability}.png`.
+Endpoints principales: `GET /health` (`version: 2.0.0`), `POST /api/v1/score`, `POST /api/v1/explain`, `GET /api/v1/benchmark/summary`, `GET /api/v1/cv/summary`, `GET /api/v1/cost/summary`, `GET /api/v1/evasion/summary`, `GET /api/v1/hardening/summary`, `GET /api/v1/slices/audit`, `GET /api/v1/explain/importance`, `GET /api/v1/ledger/verify`, `GET /api/v1/dossier.md`, `GET /api/v1/charts/{overview,evasion,explainability,hardening}.png`.
 
 ---
 

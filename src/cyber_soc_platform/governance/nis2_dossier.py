@@ -92,6 +92,33 @@ def generate_soc_governance_dossier(metrics: dict[str, Any], ledger_status: dict
         f"- **Ledger SQLite SHA-256:** `valid = {ledger_status.get('valid')}` · `{ledger_status.get('rows_checked')}` eventos encadenados · `head_hash = {head}...`",
         "- **Limitaciones honestas:** UCI #327 contiene características discretizadas `{-1, 0, 1}` de una captura histórica (2012/2015), anterior al auge masivo de certificados gratuitos automatizados y phishing alojado en plataformas SaaS legítimas; por ello incluimos las simulaciones de **evasión HTTPS** y **punto ciego Zero-Day**. En producción real deben añadirse señales de contenido/DOM dinámico y reputación en tiempo real.",
         "",
+    ])
+
+    hb = metrics.get("hardening_benchmark")
+    if hb:
+        lines.extend([
+            "## 7. Hardening adversarial, política 3 zonas SLA y auditoría operativa en 4 ejes",
+            "",
+            f"- **Umbrales SLA `FPR ≤ 5 %` (calibración limpia):** `t_std = {hb['t_std_sla5']:.4f}` · `t_hard = {hb['t_hard_sla5']:.4f}`",
+            "",
+            "| Escenario | Modelo | ROC-AUC | Recall | FPR | Brechas FN | Coste total (€) |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+        ])
+        for r in hb["rows"]:
+            lines.append(
+                f"| {r['label_es']} | {r['model_label']} | `{r['roc_auc']:.4f}` | `{r['recall']*100:.1f}%` | `{r['fpr']*100:.1f}%` | `{r['fn_missed_breaches']}` | `€{r['total_cost_eur']:,.0f}` |"
+            )
+        zd_u = hb["zeroday_unconstrained_baseline"]
+        z_std = hb["sla_3zone_standard"]
+        z_hrd = hb["sla_3zone_hardened"]
+        lines.extend([
+            f"| Punto ciego Zero-Day | {zd_u['model_label']} *(referencia sin SLA)* | `{zd_u['roc_auc']:.4f}` | `{zd_u['recall']*100:.1f}%` | `{zd_u['fpr']*100:.1f}%` | `{zd_u['fn_missed_breaches']}` | `€{zd_u['total_cost_eur']:,.0f}` |",
+            "",
+            f"- **Política SLA 3 zonas (`Auto-Block FPR ≤ 3 %`, `HITL ≤ 10 %`):** Estándar `{z_std['effective_recall']*100:.1f}%` recall ef. / `{z_std['auto_fpr']*100:.1f}%` FPR / `€{z_std['total_cost_eur']:,.0f}` · Hardened `{z_hrd['effective_recall']*100:.1f}%` recall ef. / `{z_hrd['auto_fpr']*100:.1f}%` FPR / `€{z_hrd['total_cost_eur']:,.0f}`.",
+            "",
+        ])
+
+    lines.extend([
         "---",
         "*Generado automáticamente por `soc-phish run` · Código MIT © 2026 Alejandro Montejo de Luna · Datos UCI #327 CC BY 4.0*",
         "",

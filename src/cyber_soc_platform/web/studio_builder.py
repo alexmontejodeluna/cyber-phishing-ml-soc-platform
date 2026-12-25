@@ -1,4 +1,4 @@
-"""Builds self-contained offline 6-tab HTML5 SOC Workbench (docs/index.html)."""
+"""Builds self-contained offline 7-tab HTML5 SOC Workbench (docs/index.html)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 
-def build_6tab_soc_workbench(payload: dict[str, Any], out_path: Path) -> None:
+def build_7tab_soc_workbench(payload: dict[str, Any], out_path: Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     data_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     html = f"""<!doctype html>
@@ -75,6 +75,7 @@ def build_6tab_soc_workbench(payload: dict[str, Any], out_path: Path) -> None:
     <button class="tab-btn" data-tab="evasion">4. Evasión HTTPS y Shift</button>
     <button class="tab-btn" data-tab="calc">5. Simulador URL + Dossier</button>
     <button class="tab-btn" data-tab="explain">6. Telemetría y MITRE</button>
+    <button class="tab-btn" data-tab="harden">7. Hardening y SLA</button>
   </div>
 
   <section id="tab-bench">
@@ -178,6 +179,26 @@ def build_6tab_soc_workbench(payload: dict[str, Any], out_path: Path) -> None:
     </div>
   </section>
 
+  <section id="tab-harden" class="hidden">
+    <div class="panel">
+      <h3 style="margin-top:0;">Hardening adversarial, SLA de 3 zonas y auditoría operativa en 4 ejes reales (v2.0)</h3>
+      <div class="kpis" id="hardenKpis"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Escenario</th><th>Modelo</th><th>ROC-AUC</th><th>Recall</th><th>FPR</th><th>Brechas FN</th><th>Coste total</th></tr></thead>
+          <tbody id="hardenBody"></tbody>
+        </table>
+      </div>
+      <h4 style="margin-top:16px;">Auditoría operativa por subgrupos reales (brechas ΔFPR y ΔFNR en pp)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Eje</th><th>ΔFPR Estándar</th><th>ΔFPR Hardened</th><th>ΔFNR Estándar</th><th>ΔFNR Hardened</th></tr></thead>
+          <tbody id="sliceBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <footer>
     Datos reales: UCI ML Repository #327 (Mohammad et al., 2012/2015, CC BY 4.0, n = 11.055, 0 filas sintéticas) · Código MIT © 2026 Alejandro Montejo de Luna ·
     <a href="https://github.com/alexmontejodeluna/cyber-phishing-ml-soc-platform">Código, FastAPI, Docker y guía 16 h en GitHub</a>
@@ -195,7 +216,7 @@ def build_6tab_soc_workbench(payload: dict[str, Any], out_path: Path) -> None:
   document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {{
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    ["bench","hitl","cost","evasion","calc","explain"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== btn.dataset.tab));
+    ["bench","hitl","cost","evasion","calc","explain","harden"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== btn.dataset.tab));
   }}));
 
   // Tab 1
@@ -373,6 +394,28 @@ def build_6tab_soc_workbench(payload: dict[str, Any], out_path: Path) -> None:
   document.getElementById("exTitle").textContent = `Ejemplo real: SITE-${{ex.site_id}} (${{(ex.explanation.prob_phishing_calibrated*100).toFixed(1)}}%, ${{ex.explanation.mondrian_prediction_set}})`;
   renderDivBars("exWaterfall", ex.explanation.contributions.slice().sort((a,b)=>Math.abs(b.contribution)-Math.abs(a.contribution)).slice(0, 8).map(c => ({{ label: `${{c.label_es}} [${{c.mitre_attack}}]`, val: c.contribution }})));
 
+  // Tab 7: Hardening, 3-Zone SLA & 4-Slice Audit
+  const HB = M.hardening_benchmark;
+  if (HB) {{
+    const zs = HB.sla_3zone_standard, zh = HB.sla_3zone_hardened, zdu = HB.zeroday_unconstrained_baseline;
+    document.getElementById("hardenKpis").innerHTML = `
+      <div class="kpi"><div class="lbl">Zero-Day sin SLA (t*=0,02)</div><div class="val" style="color:#dc2626">${{(zdu.fpr*100).toFixed(1)}}%</div><div class="sub">FPR masivo (€${{Math.round(zdu.total_cost_eur).toLocaleString("es-ES")}})</div></div>
+      <div class="kpi"><div class="lbl">Umbrales SLA 5 %</div><div class="val" style="font-size:1.1rem;">${{HB.t_std_sla5.toFixed(3)}} / ${{HB.t_hard_sla5.toFixed(3)}}</div><div class="sub">Estándar / Hardened</div></div>
+      <div class="kpi"><div class="lbl">3-Zonas Estándar</div><div class="val" style="color:#2563eb">${{(zs.effective_recall*100).toFixed(1)}}%</div><div class="sub">FPR auto ${{(zs.auto_fpr*100).toFixed(1)}}% · HITL ${{(zs.hitl_rate*100).toFixed(1)}}%</div></div>
+      <div class="kpi"><div class="lbl">3-Zonas Hardened</div><div class="val" style="color:#059669">${{(zh.effective_recall*100).toFixed(1)}}%</div><div class="sub">FPR auto ${{(zh.auto_fpr*100).toFixed(1)}}% · HITL ${{(zh.hitl_rate*100).toFixed(1)}}%</div></div>
+    `;
+    document.getElementById("hardenBody").innerHTML = HB.rows.concat([zdu]).map(r => `
+      <tr><td>${{r.label_es}}</td><td><strong>${{r.model_label}}</strong></td><td>${{r.roc_auc.toFixed(4)}}</td>
+      <td>${{(r.recall*100).toFixed(1)}}%</td><td><strong>${{(r.fpr*100).toFixed(1)}}%</strong></td>
+      <td>${{r.fn_missed_breaches}}</td><td>€${{Math.round(r.total_cost_eur).toLocaleString("es-ES")}}</td></tr>
+    `).join("");
+    document.getElementById("sliceBody").innerHTML = (M.slice_audit_4axis || []).map(s => `
+      <tr><td><strong>${{s.label_es}}</strong></td>
+      <td>${{(s.std_max_fpr_gap*100).toFixed(1)}} pp</td><td><strong>${{(s.hard_max_fpr_gap*100).toFixed(1)}} pp</strong></td>
+      <td>${{(s.std_max_fnr_gap*100).toFixed(1)}} pp</td><td><strong>${{(s.hard_max_fnr_gap*100).toFixed(1)}} pp</strong></td></tr>
+    `).join("");
+  }}
+
   renderHitl();
   runCalc();
 }})();
@@ -381,3 +424,6 @@ def build_6tab_soc_workbench(payload: dict[str, Any], out_path: Path) -> None:
 </html>
 """
     out_path.write_text(html, encoding="utf-8")
+
+
+build_6tab_soc_workbench = build_7tab_soc_workbench

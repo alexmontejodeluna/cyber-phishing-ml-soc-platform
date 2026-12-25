@@ -1,4 +1,4 @@
-"""soc-phish CLI: run, verify-saved, score-json, explain-json, audit-csv, verify-ledger, serve."""
+"""soc-phish CLI: run, verify-saved, score-json, explain-json, compare-hardening, audit-csv, verify-ledger, serve."""
 
 from __future__ import annotations
 
@@ -55,6 +55,8 @@ def main(argv: list[str] | None = None) -> int:
     p_ex = sub.add_parser("explain-json", help="Explain a website JSON payload with exact log-odds & MITRE ATT&CK.")
     p_ex.add_argument("--file", required=True)
 
+    sub.add_parser("compare-hardening", help="Print Standard vs Adversarially-Hardened GBT & 3-zone SLA summary.")
+
     p_aud = sub.add_parser("audit-csv", help="Audit predictions CSV at a chosen threshold.")
     p_aud.add_argument("--csv", required=True)
     p_aud.add_argument("--threshold", type=float, default=0.05)
@@ -87,6 +89,7 @@ def main(argv: list[str] | None = None) -> int:
             Path("assets/soc_platform_overview.png"),
             Path("assets/soc_evasion_and_cascade.png"),
             Path("assets/soc_explainability_cv.png"),
+            Path("assets/soc_hardening_and_sla.png"),
         ]
         for p in required:
             if not p.exists():
@@ -118,6 +121,11 @@ def main(argv: list[str] | None = None) -> int:
         else:
             out = {"site_id": req.site_id, "explanation": expl}
         print(json.dumps(out, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "compare-hardening":
+        m = json.loads(Path("results/metrics.json").read_text(encoding="utf-8"))
+        print(json.dumps(m["hardening_benchmark"], indent=2, ensure_ascii=False))
         return 0
 
     if args.command == "audit-csv":

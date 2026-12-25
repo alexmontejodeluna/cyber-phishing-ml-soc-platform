@@ -1,4 +1,4 @@
-"""13-endpoint FastAPI service for real-data SOC phishing defense & NIS2/ISO 27001 governance."""
+"""16-endpoint FastAPI service for real-data SOC phishing defense & NIS2/ISO 27001 governance."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from ..governance.ledger import verify_chain
 
 app = FastAPI(
     title="Cyber Phishing ML & SOC Defense Platform API",
-    version="1.0.0",
-    description="Real UCI #327 (11,055 websites) phishing defense with Mondrian 95% Conformal HITL, asymmetric SOC cost cascade, HTTPS/Zero-Day evasion tests, MITRE ATT&CK attribution, and SHA-256 governance ledger.",
+    version="2.0.0",
+    description="Real UCI #327 (11,055 websites) phishing defense with adversarial hardening, 3-zone SLA, 4-slice audit, Mondrian 95% Conformal HITL, asymmetric SOC cost cascade, MITRE ATT&CK attribution, and SHA-256 governance ledger.",
 )
 
 
@@ -74,7 +74,7 @@ def _load_live_model() -> dict[str, Any]:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "cyber-phishing-ml-soc-platform", "version": "1.0.0"}
+    return {"status": "ok", "service": "cyber-phishing-ml-soc-platform", "version": "2.0.0"}
 
 
 @app.post("/api/v1/score")
@@ -157,4 +157,22 @@ def chart_explainability() -> FileResponse:
     p = _repo_root() / "assets" / "soc_explainability_cv.png"
     if not p.exists():
         raise HTTPException(status_code=404, detail="Explainability chart missing")
+    return FileResponse(p, media_type="image/png")
+
+
+@app.get("/api/v1/hardening/summary")
+def hardening_summary() -> dict[str, Any]:
+    return _load_metrics()["hardening_benchmark"]
+
+
+@app.get("/api/v1/slices/audit")
+def slices_audit() -> dict[str, Any]:
+    return {"slice_audit_4axis": _load_metrics()["slice_audit_4axis"]}
+
+
+@app.get("/api/v1/charts/hardening.png")
+def chart_hardening() -> FileResponse:
+    p = _repo_root() / "assets" / "soc_hardening_and_sla.png"
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="Hardening chart missing")
     return FileResponse(p, media_type="image/png")

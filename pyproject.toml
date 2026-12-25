@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cyber-phishing-ml-soc-platform"
-version = "1.0.0"
+version = "2.0.0"
 description = "Full-stack real-data SOC phishing defense platform on 11,055 websites (UCI #327, CC BY 4.0): Medallion SQLite, pure-NumPy IRLS/GBT/Platt/PAVA, 95% Mondrian Conformal HITL, asymmetric SOC cost cascade, HTTPS/Zero-Day evasion stress tests, 5-fold CV, MITRE/NIS2 governance, FastAPI & 6-tab Studio."
 readme = "README.md"
 license = { text = "MIT" }

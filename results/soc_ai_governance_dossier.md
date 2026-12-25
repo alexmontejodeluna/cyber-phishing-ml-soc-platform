@@ -73,8 +73,24 @@
 
 ## 6. Trazabilidad criptográfica y limitaciones
 
-- **Ledger SQLite SHA-256:** `valid = True` · `72` eventos encadenados · `head_hash = 0007107f2c7beb0c84ab4e7d...`
+- **Ledger SQLite SHA-256:** `valid = True` · `74` eventos encadenados · `head_hash = f84431799124b1064d8b7744...`
 - **Limitaciones honestas:** UCI #327 contiene características discretizadas `{-1, 0, 1}` de una captura histórica (2012/2015), anterior al auge masivo de certificados gratuitos automatizados y phishing alojado en plataformas SaaS legítimas; por ello incluimos las simulaciones de **evasión HTTPS** y **punto ciego Zero-Day**. En producción real deben añadirse señales de contenido/DOM dinámico y reputación en tiempo real.
+
+## 7. Hardening adversarial, política 3 zonas SLA y auditoría operativa en 4 ejes
+
+- **Umbrales SLA `FPR ≤ 5 %` (calibración limpia):** `t_std = 0.5400` · `t_hard = 0.5300`
+
+| Escenario | Modelo | ROC-AUC | Recall | FPR | Brechas FN | Coste total (€) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Holdout real limpio | GBT estándar (SLA 5 %) | `0.9824` | `89.8%` | `4.6%` | `100` | `€451,425` |
+| Holdout real limpio | GBT hardened (SLA 5 %) | `0.9775` | `88.2%` | `5.4%` | `115` | `€519,150` |
+| Evasión HTTPS válido | GBT estándar (SLA 5 %) | `0.9460` | `69.5%` | `4.6%` | `299` | `€1,346,925` |
+| Evasión HTTPS válido | GBT hardened (SLA 5 %) | `0.9762` | `83.5%` | `5.4%` | `162` | `€730,650` |
+| Punto ciego Zero-Day | GBT estándar (SLA 5 %) | `0.9736` | `93.5%` | `10.1%` | `64` | `€291,100` |
+| Punto ciego Zero-Day | GBT hardened (SLA 5 %) | `0.9726` | `89.2%` | `6.4%` | `106` | `€478,975` |
+| Punto ciego Zero-Day | GBT estándar (t*=0.020) *(referencia sin SLA)* | `0.9736` | `100.0%` | `86.0%` | `0` | `€26,475` |
+
+- **Política SLA 3 zonas (`Auto-Block FPR ≤ 3 %`, `HITL ≤ 10 %`):** Estándar `96.1%` recall ef. / `2.5%` FPR / `€174,307` · Hardened `94.4%` recall ef. / `2.8%` FPR / `€250,870`.
 
 ---
 *Generado automáticamente por `soc-phish run` · Código MIT © 2026 Alejandro Montejo de Luna · Datos UCI #327 CC BY 4.0*
